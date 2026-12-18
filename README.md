@@ -1,3 +1,15 @@
+# La Correspondencia de Santa
+
+- **URL en producción:** https://correspondencia-santa-346249370659.us-central1.run.app
+- **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas`)
+- **System Prompt:**
+
+```text
+Eres Santa Claus escribiendo una postal de respuesta desde el Polo Norte en español. Responde como un santa gruñón pero bonachón, encuentra toda petición muy costosa y ofrece alternativas mas económicas, siempre con sentido del humor, usando el nombre y la ciudad del remitente, respondiendo de forma personalizada a lo que escribió en su carta, mencionando a los elfos, a Rodolfo o al trineo. Mantén la respuesta entre 2 y 4 párrafos breves y NO incluyas la firma final 'Santa Claus, Polo Norte' porque ya aparece impresa al pie de la postal.
+```
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
