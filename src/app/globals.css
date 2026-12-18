@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-handwriting: "Segoe Script", "Bradley Hand", "Brush Script MT",
+    "Apple Chancery", "Snell Roundhand", cursive;
+}
+
+/* Fondo de papel de carta antiguo con textura sutil en CSS puro */
+.antique-paper {
+  background-color: #f3e7cf;
+  background-image:
+    radial-gradient(
+      ellipse at 20% 15%,
+      rgba(255, 250, 238, 0.75) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(212, 175, 55, 0.12) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 60%,
+      rgba(139, 101, 56, 0.14) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 101, 56, 0.025) 0px,
+      rgba(139, 101, 56, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Borde dentado tipo sello postal */
+.postcard-stamp-edge {
+  background: radial-gradient(
+      circle at 10px 10px,
+      transparent 5px,
+      #fdf8ec 5.5px
+    ) -10px -10px / 20px 20px;
+  padding: 10px;
+  filter: drop-shadow(0 10px 22px rgba(36, 23, 16, 0.16));
+}
+
+.postcard-airmail-rim {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #7f1d1d 0px,
+    #7f1d1d 12px,
+    #fdf8ec 12px,
+    #fdf8ec 18px,
+    #14452f 18px,
+    #14452f 30px,
+    #fdf8ec 30px,
+    #fdf8ec 36px,
+    #b4832c 36px,
+    #b4832c 42px,
+    #fdf8ec 42px,
+    #fdf8ec 48px
+  );
+  padding: 5px;
+}
+
+/* Nieve cayendo sutil optimizada para GPU (transform + opacity) */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.5);
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 16px), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -8vh;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 250, 235, 0.6) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.25);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+}
